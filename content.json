@@ -15,5 +15,6 @@
     { "title": "The Wedding", "when": "26-11-2026", "text": "The seven vows and a new beginning." }
   ],
   "closing": "Thank you to everyone who blessed us and made these days unforgettable.",
-  "hero": ""
+  "hero": "",
+  "drive": { "apiKey": "AIzaSyBZfRQodWk6H8p9RD4FzscaOIunx8RDpps", "folders": ["1lwnswNcP7d5Qr255gyuROYg2aYafjY_z"] }
 }
