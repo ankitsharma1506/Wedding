@@ -30,7 +30,7 @@ h2:after{content:"";display:block;width:70px;height:1px;background:var(--gold);m
 .prev{left:0}.next{right:0}
 .bar{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:linear-gradient(transparent,#000a);color:#fff;font-size:.85rem}
 .bar button{background:#fff2;color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:1rem}.hide{display:none!important}
-#grid{columns:230px;gap:10px}#grid img{width:100%;display:block;margin-bottom:10px;border-radius:4px;cursor:zoom-in;background:#e9dfd2;transition:opacity .2s}#grid img:hover{opacity:.85}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}#grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px;cursor:zoom-in;background:#e9dfd2;transition:opacity .2s}#grid img:hover{opacity:.85}
 footer{text-align:center;padding:70px 20px;background:var(--maroon);color:#f6e7c1}
 footer p{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-style:italic;max-width:34ch;margin:0 auto 1em}
 .empty{text-align:center;color:#8a7a70}
@@ -45,7 +45,7 @@ footer p{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-style:ital
  <button class="nav prev" aria-label="Previous">&#8249;</button><button class="nav next" aria-label="Next">&#8250;</button>
  <div class="bar"><button id="pp" aria-label="Play or pause">&#10074;&#10074;</button><span id="cnt"></span><button id="fs" aria-label="Fullscreen">&#9974;</button><button id="cl" class="hide" aria-label="Close">&#10005;</button></div></div>
  <p class="empty" id="none" hidden>No photos yet - add images to the <b>photos</b> folder and push to GitHub.</p></section>
-<section id="gallery"><h2>Gallery</h2><div id="grid"></div></section>
+<section id="gallery"><h2>Gallery</h2><div id="grid"></div><div id="more"></div></section>
 <footer><p id="closing"></p><small id="foot"></small></footer>
 <script>
 const $=s=>document.querySelector(s),V=$('#viewer');let P=[],i=0,timer,playing=true,vis=false,front=$('#a'),back=$('#b');
@@ -59,9 +59,15 @@ Promise.all([fetch('content.json').then(r=>r.json()),fetch('photos.json').then(r
  P=P.concat(await loadDrive(c.drive));
  const hero=c.hero||(P[0]&&P[0].src);if(hero)$('#hero').style.setProperty('--bg',`url("${hero}")`);
  if(!P.length){V.classList.add('hide');$('#none').hidden=false;$('#gallery').classList.add('hide');return}
- $('#grid').innerHTML=P.map((p,n)=>`<img loading="lazy" decoding="async" data-n="${n}" src="${p.thumb}" onerror="this.onerror=null;P[${n}].alt&&(this.src=P[${n}].alt)" alt="Wedding photo ${n+1}">`).join('');
+ initGrid();
  show(0);tick();
 });
+let shown=0;const STEP=24;
+function more(){const end=Math.min(shown+STEP,P.length),f=document.createDocumentFragment();
+ for(let n=shown;n<end;n++){const p=P[n],im=new Image();im.loading='lazy';im.decoding='async';im.alt=`Wedding photo ${n+1}`;im.dataset.n=n;
+  im.onerror=()=>{im.onerror=null;p.alt&&(im.src=p.alt)};im.src=p.thumb;f.append(im)}
+ $('#grid').append(f);shown=end}
+function initGrid(){const s=$('#more'),io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;more();io.unobserve(s);if(shown<P.length)io.observe(s)},{rootMargin:'800px'});io.observe(s)}
 async function loadDrive(d){
  if(!d||!d.apiKey||!(d.folders||[]).length)return [];
  const list=async id=>{let out=[],tok='';
