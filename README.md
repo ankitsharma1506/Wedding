@@ -25,3 +25,4 @@ Landing-page memoir + auto slideshow + gallery. Drop photos into `photos/`, push
 ## Preview locally
     pip install pillow
     python tools/build.py && cd _site && python -m http.server 8000     # open http://localhost:8000
+# Wedding
