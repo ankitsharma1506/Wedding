@@ -85,7 +85,7 @@ async function loadDrive(d){
 }
 function show(n){i=(n+P.length)%P.length;back.onload=()=>{back.classList.add('on');front.classList.remove('on');[front,back]=[back,front]};
  back.onerror=()=>{const a=P[i].alt;if(a&&back.src!==a)back.src=a};back.src=P[i].src;$('#cnt').textContent=`${i+1} / ${P.length}`;if(P.length>1)new Image().src=P[(i+1)%P.length].src}
-function tick(){clearInterval(timer);if(playing)timer=setInterval(()=>!document.hidden&&(vis||V.classList.contains('full'))&&show(i+1),5000)}
+function tick(){clearInterval(timer);if(playing)timer=setInterval(()=>!document.hidden&&(vis||V.classList.contains('full'))&&show(i+1),10000)}
 const go=d=>{show(i+d);tick()};
 V.querySelector('.next').onclick=()=>go(1);V.querySelector('.prev').onclick=()=>go(-1);
 $('#pp').onclick=()=>{playing=!playing;$('#pp').innerHTML=playing?'&#10074;&#10074;':'&#9654;';tick()};
