@@ -1,8 +1,8 @@
 {
   "groom": "Ankit",
-  "bride": "Her Name",
-  "dateText": "Add wedding date",
-  "venue": "Add venue, city",
+  "bride": "Chaya",
+  "dateText": "26-11-2026",
+  "venue": "Hotel Royal Palace, Mirza",
   "tagline": "Two families. One celebration. A lifetime begins.",
   "story": [
     "Write how you met here. Edit this paragraph in content.json - no coding needed.",
@@ -11,28 +11,23 @@
   "events": [
     {
       "title": "Engagement",
-      "when": "Add date",
+      "when": "22-12-2026",
       "text": "A short line about the day."
     },
     {
       "title": "Haldi & Mehendi",
-      "when": "Add date",
+      "when": "25-11-2026",
       "text": "Yellow hands, henna, and lots of laughter."
     },
     {
       "title": "Sangeet",
-      "when": "Add date",
+      "when": "25-11-2026",
       "text": "Music, dance and family performances."
     },
     {
       "title": "The Wedding",
-      "when": "Add date",
+      "when": "26-11-2026",
       "text": "The seven vows and a new beginning."
-    },
-    {
-      "title": "Reception",
-      "when": "Add date",
-      "text": "Celebrating with friends and loved ones."
     }
   ],
   "closing": "Thank you to everyone who blessed us and made these days unforgettable.",
