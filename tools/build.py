@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "_site"
-EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}; MAXPX = int(os.environ.get("DRIVE_MAX_PX", "2000"))
+EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}; MAXPX = int(os.environ.get("DRIVE_MAX_PX") or 2000)
 nat = lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", str(s))]
 shutil.rmtree(OUT, ignore_errors=True); (OUT / "thumbs").mkdir(parents=True)
 for f in ("index.html", "content.json"): shutil.copy(ROOT / f, OUT / f)
