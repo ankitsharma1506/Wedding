@@ -5,8 +5,6 @@
   "venue": "Hotel Royal Palace, Mirza",
   "tagline": "Two families. One celebration. A lifetime begins.",
   "story": [
-    "Write how you met here. Edit this paragraph in content.json - no coding needed.",
-    "Add a second paragraph about the proposal, the families coming together, or a favourite memory from the big day."
   ],
   "events": [
     {
@@ -34,6 +32,6 @@
   "hero": "",
   "drive": {
     "apiKey": "AIzaSyBZfRQodWk6H8p9RD4FzscaOIunx8RDpps",
-    "folders": ["1lwnswNcP7d5Qr255gyuROYg2aYafjY_z"]
+    "folders": ["1lwnswNcP7d5Qr255gyuROYg2aYafjY_z", "1uSRAjj24-7J6u0nu7wOZgTJb6-F-mThS"]
   }
 }
