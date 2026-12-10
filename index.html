@@ -49,20 +49,36 @@ footer p{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-style:ital
 <footer><p id="closing"></p><small id="foot"></small></footer>
 <script>
 const $=s=>document.querySelector(s),V=$('#viewer');let P=[],i=0,timer,playing=true,vis=false,front=$('#a'),back=$('#b');
-Promise.all([fetch('content.json').then(r=>r.json()),fetch('photos.json').then(r=>r.json()).catch(()=>[])]).then(([c,ph])=>{
+Promise.all([fetch('content.json').then(r=>r.json()),fetch('photos.json').then(r=>r.json()).catch(()=>[])]).then(async([c,ph])=>{
  P=ph;document.title=`${c.groom} & ${c.bride} - Wedding Memoir`;
  $('#names').textContent=`${c.groom} & ${c.bride}`;$('#when').textContent=[c.dateText,c.venue].filter(Boolean).join('  ·  ');
  $('#tag').textContent=c.tagline||'';$('#closing').textContent=c.closing||'';$('#foot').textContent=`${c.groom} & ${c.bride}`;
  c.story.forEach(t=>{const p=document.createElement('p');p.textContent=t;$('#storyText').append(p)});
  c.events.forEach(e=>{const d=document.createElement('div');d.innerHTML='<small></small><h3></h3><p></p>';
   d.children[0].textContent=e.when;d.children[1].textContent=e.title;d.children[2].textContent=e.text;$('#tl').append(d)});
+ P=P.concat(await loadDrive(c.drive));
  const hero=c.hero||(P[0]&&P[0].src);if(hero)$('#hero').style.setProperty('--bg',`url("${hero}")`);
  if(!P.length){V.classList.add('hide');$('#none').hidden=false;$('#gallery').classList.add('hide');return}
- $('#grid').innerHTML=P.map((p,n)=>`<img loading="lazy" decoding="async" data-n="${n}" src="${p.thumb}" alt="Wedding photo ${n+1}">`).join('');
+ $('#grid').innerHTML=P.map((p,n)=>`<img loading="lazy" decoding="async" data-n="${n}" src="${p.thumb}" onerror="this.onerror=null;P[${n}].alt&&(this.src=P[${n}].alt)" alt="Wedding photo ${n+1}">`).join('');
  show(0);tick();
 });
+async function loadDrive(d){
+ if(!d||!d.apiKey||!(d.folders||[]).length)return [];
+ const list=async id=>{let out=[],tok='';
+  do{const q={key:d.apiKey,pageSize:1000,supportsAllDrives:true,includeItemsFromAllDrives:true,
+    q:`'${id}' in parents and trashed=false and (mimeType contains 'image/' or mimeType='application/vnd.google-apps.folder')`,
+    fields:'nextPageToken,files(id,name,mimeType,thumbnailLink)'};if(tok)q.pageToken=tok;
+   const r=await fetch('https://www.googleapis.com/drive/v3/files?'+new URLSearchParams(q));if(!r.ok)throw new Error('Drive '+r.status);
+   const j=await r.json();out.push(...j.files);tok=j.nextPageToken||''}while(tok);
+  out.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+  const res=[];for(const f of out){if(f.mimeType.endsWith('folder'))res.push(...await list(f.id));else res.push(f)}return res};
+ try{return(await Promise.all(d.folders.map(list))).flat().map(f=>{
+  const alt=`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media&key=${d.apiKey}`,t=f.thumbnailLink,sz=n=>t?t.replace(/=s\d+.*$/,'')+'=s'+n:alt;
+  return{src:sz(2000),thumb:sz(640),alt}})}
+ catch(e){console.warn('Drive load failed',e);return []}
+}
 function show(n){i=(n+P.length)%P.length;back.onload=()=>{back.classList.add('on');front.classList.remove('on');[front,back]=[back,front]};
- back.src=P[i].src;$('#cnt').textContent=`${i+1} / ${P.length}`;if(P.length>1)new Image().src=P[(i+1)%P.length].src}
+ back.onerror=()=>{const a=P[i].alt;if(a&&back.src!==a)back.src=a};back.src=P[i].src;$('#cnt').textContent=`${i+1} / ${P.length}`;if(P.length>1)new Image().src=P[(i+1)%P.length].src}
 function tick(){clearInterval(timer);if(playing)timer=setInterval(()=>!document.hidden&&(vis||V.classList.contains('full'))&&show(i+1),5000)}
 const go=d=>{show(i+d);tick()};
 V.querySelector('.next').onclick=()=>go(1);V.querySelector('.prev').onclick=()=>go(-1);

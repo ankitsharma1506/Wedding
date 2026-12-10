@@ -25,4 +25,12 @@ Landing-page memoir + auto slideshow + gallery. Drop photos into `photos/`, push
 ## Preview locally
     pip install pillow
     python tools/build.py && cd _site && python -m http.server 8000     # open http://localhost:8000
-# Wedding
+
+## Google Drive photos (loaded live in the browser - nothing is copied to GitHub)
+1. In Google Drive, set each photo folder to **Share -> General access -> Anyone with the link -> Viewer** (subfolders are included).
+2. Google Cloud Console -> your project -> APIs & Services -> Credentials -> **Create credentials -> API key**. Edit the key:
+   *Application restrictions* = Websites, add `https://YOUR-USERNAME.github.io/*` (and `http://localhost:8000/*` for local tests);
+   *API restrictions* = Restrict key -> **Google Drive API**. (Drive API must be enabled; the service account is no longer needed.)
+3. In `content.json` fill in:  `"drive": { "apiKey": "AIza...", "folders": ["FOLDER_ID_1", "FOLDER_ID_2"] }`
+   (Folder ID = last part of `drive.google.com/drive/folders/<ID>`.) Commit - done. New Drive photos show up on the next page load.
+The API key is visible in the page source; the referrer + API restrictions are what protect it. Drive photos appear after the `photos/` ones.
