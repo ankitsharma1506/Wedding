@@ -1,0 +1,20 @@
+{
+  "groom": "Ankit",
+  "bride": "Chaya",
+  "dateText": "Add wedding date",
+  "venue": "Add venue, city",
+  "tagline": "Two families. One celebration. A lifetime begins.",
+  "story": [
+    "Write how you met here. Edit this paragraph in content.json - no coding needed.",
+    "Add a second paragraph about the proposal, the families coming together, or a favourite memory from the big day."
+  ],
+  "events": [
+    { "title": "Engagement", "when": "Add date", "text": "A short line about the day." },
+    { "title": "Haldi & Mehendi", "when": "Add date", "text": "Yellow hands, henna, and lots of laughter." },
+    { "title": "Sangeet", "when": "Add date", "text": "Music, dance and family performances." },
+    { "title": "The Wedding", "when": "Add date", "text": "The seven vows and a new beginning." },
+    { "title": "Reception", "when": "Add date", "text": "Celebrating with friends and loved ones." }
+  ],
+  "closing": "Thank you to everyone who blessed us and made these days unforgettable.",
+  "hero": ""
+}
