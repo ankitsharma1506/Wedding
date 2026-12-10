@@ -21,5 +21,5 @@ for p in sorted((q for q in (ROOT / "photos").rglob("*") if q.suffix.lower() in 
     items.append({"src": quote(rel), "thumb": quote(th)})
 (OUT / "photos.json").write_text(json.dumps(items))
 size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-print(f"{len(itsems)} photos, site {size/1e6:.0f} MB (Pages limit 1 GB)")
+print(f"{len(items)} photos, site {size/1e6:.0f} MB (Pages limit 1 GB)")
 if size > 1_000_000_000: sys.exit("Site exceeds 1 GB - resize or remove photos")
