@@ -1,5 +1,6 @@
 """Builds _site/: copies the site and writes photos.json + 640px thumbnails for photos in the photos/ folder.
-Google Drive photos are NOT copied - the browser fetches them live (see content.json "drive")."""
+Google Drive photos are NOT copied - the browser fetches them live (see content.json "drive").
+Local:  pip install pillow && python tools/build.py && cd _site && python -m http.server"""
 import json, re, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -20,5 +21,5 @@ for p in sorted((q for q in (ROOT / "photos").rglob("*") if q.suffix.lower() in 
     items.append({"src": quote(rel), "thumb": quote(th)})
 (OUT / "photos.json").write_text(json.dumps(items))
 size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-print(f"{len(items)} photos, site {size/1e6:.0f} MB (Pages limit 1 GB)")
+print(f"{len(itsems)} photos, site {size/1e6:.0f} MB (Pages limit 1 GB)")
 if size > 1_000_000_000: sys.exit("Site exceeds 1 GB - resize or remove photos")
